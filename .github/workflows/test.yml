@@ -12,8 +12,13 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     strategy:
+      # No macos-latest: its hosted runner is capacity-starved and the job was
+      # cancelled unacquired (0 steps, ~15 min) on every push to main, turning
+      # Test red with nothing failing (LAC-9700). build.yml already compiles and
+      # packages on macOS; this job only adds lint, typecheck and unit tests,
+      # which ubuntu and windows cover.
       matrix:
-        os: [macos-latest, windows-latest, ubuntu-latest]
+        os: [windows-latest, ubuntu-latest]
 
     steps:
       - name: Check out Git repository
